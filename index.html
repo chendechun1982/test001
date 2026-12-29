@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>AI 学习实验室 · 神经网络入门</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AI 学习实验室首页"><span class="brand-mark">✳</span> AI 学习实验室 <span class="brand-en">/ NEURAL LAB</span></a>
+    <span class="top-label"><span class="live-dot"></span> 交互式学习体验</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow"><span>✦</span> 从零理解人工智能 <span class="eyebrow-line"></span> LESSON 01</div>
+        <h1>看见 AI <span>如何学习</span></h1>
+        <p>给机器一些例子，它能自己找到规律吗？<br class="desktop-break">在这个小实验里，亲手训练一个真正的神经网络。</p>
+      </div>
+      <div class="intro-note"><span class="note-icon">✳</span><div><strong>无需编程基础</strong><small>动手试试，比理论更直观</small></div></div>
+    </section>
+
+    <section class="workspace" aria-label="神经网络训练实验">
+      <div class="workspace-heading"><div><span class="section-index">01</span><div><h2>训练你的第一个模型</h2><p>让神经网络学会区分两种颜色的点</p></div></div><span class="experiment-tag"><span></span> LIVE EXPERIMENT</span></div>
+      <div class="workspace-grid">
+        <div class="visual-panel">
+          <div class="panel-top"><div><h3>数据与决策边界</h3><p>点击画布，看看模型会如何预测</p></div><span class="chart-badge">2D 分类</span></div>
+          <div class="canvas-wrap">
+            <canvas id="decisionCanvas" width="600" height="600" role="img" aria-label="样本点和神经网络预测区域。可点击选择一个点进行预测"></canvas>
+            <span class="axis-label axis-y">特征 2</span><span class="axis-label axis-x">特征 1 →</span>
+          </div>
+          <div class="legend"><span><i class="legend-dot coral"></i> 珊瑚色样本</span><span><i class="legend-dot blue"></i> 蓝色样本</span><span><i class="legend-square"></i> 背景色代表预测结果</span></div>
+          <div class="prediction" id="prediction" aria-live="polite"><span>✧</span> 点击上方任意位置，测试模型的判断</div>
+        </div>
+
+        <div class="control-panel">
+          <div class="panel-top"><div><h3>控制台</h3><p>调整参数，观察模型的变化</p></div><span class="status" id="status"><i></i> 等待训练</span></div>
+          <div class="network-card"><div class="network-label"><span>网络结构</span><span>2 — 6 — 1</span></div><svg class="network" viewBox="0 0 360 112" aria-label="两个输入节点、六个隐藏层节点、一个输出节点" role="img"><g id="networkLines"></g><g id="networkNodes"></g></svg><div class="network-caption"><span>输入层 <b>2</b></span><span>隐藏层 <b>6</b></span><span>输出层 <b>1</b></span></div></div>
+          <div class="metrics"><div><span>训练轮数 <span class="info" title="所有训练样本被学习的次数">ⓘ</span></span><strong id="epoch">0</strong><small>次迭代</small></div><div><span>准确率 <span class="info" title="训练样本中被正确分类的比例">ⓘ</span></span><strong id="accuracy">—</strong><small>训练数据</small></div><div><span>损失值 <span class="info" title="模型预测与真实结果之间的误差，越低越好">ⓘ</span></span><strong id="loss">—</strong><small>越低越好</small></div></div>
+          <div class="loss-heading"><div><h3>学习曲线</h3><p>观察误差如何随着训练下降</p></div><span><i></i> 损失值</span></div>
+          <div class="loss-chart"><canvas id="lossCanvas" width="600" height="180" role="img" aria-label="训练损失随轮数变化的曲线"></canvas><div class="chart-empty" id="chartEmpty">开始训练后，这里将显示学习曲线</div></div>
+          <div class="settings"><label for="learningRate">学习率 <span id="rateValue">0.08</span></label><input id="learningRate" type="range" min="0.01" max="0.20" value="0.08" step="0.01"><div><span>稳一点</span><span>快一点</span></div></div>
+          <div class="actions"><button id="trainButton" class="primary" type="button"><span id="trainIcon">▶</span> <span id="trainText">开始训练</span></button><button id="stepButton" class="secondary" type="button" title="训练 10 轮">单步训练 <span>↗</span></button><button id="resetButton" class="reset" type="button" aria-label="重置模型" title="重置模型">↺</button></div>
+          <p class="control-hint">每次重置都会重新初始化模型，样本保持不变。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="explanation">
+      <div class="explanation-head"><div><div class="eyebrow"><span>✦</span> THE SIMPLE IDEA</div><h2>它到底是怎么做到的？</h2></div><p>没有魔法，只有不断试错。</p></div>
+      <div class="steps"><article><div class="step-top"><span>01</span><span class="step-icon">◈</span></div><h3>观察样本</h3><p>每个点有两个特征和一个颜色。模型先看到这些已知答案的例子。</p><span class="step-tag">输入数据</span></article><article><div class="step-top"><span>02</span><span class="step-icon">⌁</span></div><h3>猜测并纠错</h3><p>模型先做预测，计算与真实答案的差距，再通过反向传播调整参数。</p><span class="step-tag">训练模型</span></article><article><div class="step-top"><span>03</span><span class="step-icon">✳</span></div><h3>学会举一反三</h3><p>重复训练后，模型逐渐找到分类规律，也能尝试判断没见过的新点。</p><span class="step-tag">模型预测</span></article></div>
+      <p class="disclaimer">这是一个用于理解机器学习基本原理的教学演示。它使用小型神经网络进行二分类，并不是大语言模型或生成式 AI。</p>
+    </section>
+  </main>
+  <footer><span><span class="brand-mark">✳</span> AI 学习实验室</span><span>让好奇心，成为理解的起点。</span><span>MADE FOR CURIOUS MINDS ✦</span></footer>
+</body>
+</html>
